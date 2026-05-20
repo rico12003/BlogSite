@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tyrique Blog Sight</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, #6a11cb 0%, transparent 30%),
+                radial-gradient(circle at bottom right, #2575fc 0%, transparent 30%),
+                linear-gradient(135deg, #0f172a, #111827, #1e293b);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background: rgba(15, 23, 42, 0.8) !important;
+            backdrop-filter: blur(12px);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.7rem;
+            background: linear-gradient(to right, #104688, #b094cd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(16px);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            border: none;
+            border-radius: 20px;
+        }
+
+        .btn {
+            border-radius: 30px;
+        }
+
+        footer {
+            text-align: center;
+            margin: 30px 0;
+            color: rgba(141, 19, 19, 0.6);
+        }
+
+        textarea {
+            min-height: 150px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark py-3">
+        <div class="container">
+            <a class="navbar-brand" href="/">✨ Tyrique Blog Sight</a>
+
+            <div>
+                <a class="btn btn-outline-light me-2" href="/">Home</a>
+
+                {% if current_user.is_authenticated %}
+                <a class="btn btn-success me-2" href="/create">Create Post</a>
+                <span class="text-light me-3">Welcome, {{ current_user.username }}</span>
+                <a class="btn btn-danger" href="/logout">Logout</a>
+                {% else %}
+                <a class="btn btn-primary me-2" href="/login">Login</a>
+                <a class="btn btn-light" href="/register">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="glass-panel">
+
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            {% for msg in messages %}
+            <div class="alert alert-info">{{ msg }}</div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+
+        </div>
+    </div>
+
+    <footer>
+        Built with Flask • Bootstrap • Creativity 🚀
+    </footer>
+
+</body>
+
+</html>

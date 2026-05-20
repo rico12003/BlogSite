@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="mb-4">Create Post</h2>
+
+<form method="POST">
+    <input class="form-control mb-3" name="title" placeholder="Post Title" required>
+    <textarea class="form-control mb-3" name="content" placeholder="Write your blog post..." required></textarea>
+    <button class="btn btn-success">Publish</button>
+</form>
+
+{% endblock %}
